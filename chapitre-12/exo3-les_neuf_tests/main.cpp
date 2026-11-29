@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -39,7 +40,7 @@ struct SauvegardeAuto {
         }
 
         const bool verifieChangement =
-            fautes.count("SANS_SALETE") == 0 || change;
+            fautes.count("SANS_SALETE") != 0 || change;
         const bool intervalleAtteint =
             fautes.count("STRICT") != 0
                 ? tempsEcoule > intervalle
@@ -137,28 +138,28 @@ int main() {
 
         const vector<bool> reussis = executerTests(fautes);
         bool tousReussis = true;
+        for (bool reussi : reussis) {
+            if (!reussi) {
+                tousReussis = false;
+            }
+        }
+
         ostringstream sortie;
         sortie << nom;
-        if (fautes.empty()) {
+        if (tousReussis) {
             sortie << " PASSE";
-        } else {
-            for (size_t i = 0; i < reussis.size(); ++i) {
-                if (!reussis[i]) {
-                    tousReussis = false;
-                }
-            }
-
-            if (tousReussis) {
-                sortie << " PASSE";
+            if (!fautes.empty()) {
                 ++nonDetectes;
                 angleMort.push_back(nom);
-            } else {
-                sortie << " ECHOUE";
+            }
+        } else {
+            sortie << " ECHOUE";
+            if (!fautes.empty()) {
                 ++detectes;
-                for (size_t i = 0; i < reussis.size(); ++i) {
-                    if (!reussis[i]) {
-                        sortie << ' ' << i + 1;
-                    }
+            }
+            for (size_t i = 0; i < reussis.size(); ++i) {
+                if (!reussis[i]) {
+                    sortie << ' ' << i + 1;
                 }
             }
         }

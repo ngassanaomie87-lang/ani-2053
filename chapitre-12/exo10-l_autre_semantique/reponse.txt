@@ -1,0 +1,5 @@
+La fenêtre de chacune : depuis la sauvegarde, elle vaut 0 appel : le changement arrive à l'appel 150 et le secours se fait au même appel. Depuis la modification, elle vaut 59 appels : après le Touch juste avant l'appel 150, il faut 60 Tick(1.0f), donc le secours arrive à l'appel 209.
+
+Ce que perd l'artiste qui part déjeuner : avec la sémantique depuis la sauvegarde, son changement est déjà dans le secours à l'appel 150, avant son départ après l'appel 170. Avec la sémantique depuis la modification, il part alors que le changement n'est pas encore sauvegardé; si la séance s'arrête, ce changement est perdu.
+
+La sémantique que je garde : depuis la dernière sauvegarde. Dans ce scénario, l'intervalle est déjà écoulé quand le changement survient, donc le secours arrive dès le Tick suivant. L'autre sémantique imposerait encore 60 secondes d'attente et laisse ici le changement sans secours au moment où l'artiste part.

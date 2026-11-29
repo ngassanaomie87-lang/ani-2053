@@ -46,10 +46,19 @@ main.cpp:1501 theme SANS_ETOILE
 main.cpp:1638 theme SANS_ETOILE
 
 Le treizième :
-main.cpp:1043 cadrage
+main.cpp:1043
 
 Comment je l'ai trouvé :
-NkRefSerialize reçoit view à main.cpp:897. La recherche de view.ZoomAtPixel trouve main.cpp:1043 : le zoom et le centre de vue sont donc sauvegardés, mais le cadrage ne fait pas partie des douze genres annoncés.
+NkRefSerialize reçoit view à main.cpp:897. La commande grep de view.ZoomAtPixel trouve main.cpp:1043. Ce traitement modifie view.center.x, view.center.y et view.zoom, qui sont tous écrits dans .nkref par NkRefFile.h. Le genre cadrage n'est pas dans les douze genres annoncés.
+
+The thirteenth :
+main.cpp:1043
+
+How I found it :
+NkRefSerialize receives view at main.cpp:897. The grep search for view.ZoomAtPixel finds main.cpp:1043. It changes the view center and zoom that are written into the .nkref file, but cadrage is absent from the twelve announced kinds.
 
 Ce que l'étoile change au branchement :
-Pour l'autosauvegarde, appeler Touch après chaque modification effective des données sérialisées, puis Saved après une écriture réussie. boardDirty ne fait qu'allumer l'étoile du titre : il n'appelle aucune sauvegarde. Il ne couvre pas le cadrage, le thème, la grille ni le déplacement par le crochet d'agent (main.cpp:1330). À l'ouverture d'un fichier, l'état devient propre; ne pas le traiter comme une modification utilisateur.
+Pour l'autosauvegarde, appeler Touch immédiatement après une modification effective de données sérialisées : main.cpp:1043 pour le cadrage par zoom, main.cpp:1190 pour le pan, main.cpp:1268 pour la grille, main.cpp:1365 pour le thème, puis aux emplacements existing de boardDirty pour les douze genres. Après une écriture réussie dans saveBoardTo à main.cpp:906, appeler Saved. L'étoile boardDirty ne déclenche pas Touch : elle ne couvre pas le cadrage, le thème, la grille ni le déplacement par le crochet d'agent à main.cpp:1330. À l'ouverture à main.cpp:952, ne pas appeler Touch puisque l'état chargé devient propre.
+
+What the star changes for the wiring :
+For autosave, call Touch immediately after every effective change to serialized data: main.cpp:1043 for zoom framing, main.cpp:1190 for pan, main.cpp:1268 for the grid, main.cpp:1365 for the theme, and at the existing mutation sites for the twelve kinds. Call Saved after a successful write in saveBoardTo at main.cpp:906. The boardDirty star does not call Touch: it misses framing, theme, grid, and the agent move at main.cpp:1330. Do not call Touch when opening because openBoardFrom at main.cpp:952 loads a clean state.

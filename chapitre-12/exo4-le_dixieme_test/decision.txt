@@ -1,0 +1,5 @@
+Le dixième test : un dt négatif ne doit pas faire avancer le temps écoulé. Après Touch(), Tick(-1) puis Tick(10) doit donc atteindre l'intervalle de dix secondes.
+
+Il passait du premier coup : oui
+
+La décision : le code avait raison. Un delta négatif ne représente pas du temps écoulé; Tick ignore donc les dt non positifs, et la sauvegarde survient après dix secondes positives.

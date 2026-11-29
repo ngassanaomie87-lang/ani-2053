@@ -1,0 +1,11 @@
+1. no save without changes for one hour OK
+2. change is not saved before interval OK
+3. change is saved at interval OK
+4. no save after Saved without new changes OK
+5. change after long idle saves immediately OK
+6. Saved cancels a pending save OK
+7. backup path differs from document OK
+8. backup path starts with document path OK
+9. unnamed document has a backup path OK
+10. negative dt does not advance elapsed time OK
+ALL TESTS PASS

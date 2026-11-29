@@ -1,0 +1,55 @@
+main.cpp:624 ajout ETOILE
+main.cpp:666 ajout ETOILE
+main.cpp:1198 déplacement ETOILE
+main.cpp:1330 déplacement SANS_ETOILE
+main.cpp:1214 échelle ETOILE
+main.cpp:1229 rotation ETOILE
+main.cpp:1243 miroir ETOILE
+main.cpp:1246 miroir ETOILE
+main.cpp:1443 miroir ETOILE
+main.cpp:1445 miroir ETOILE
+main.cpp:1650 miroir ETOILE
+main.cpp:1652 miroir ETOILE
+main.cpp:1441 opacité ETOILE
+main.cpp:1648 opacité ETOILE
+main.cpp:698 suppression ETOILE
+main.cpp:731 profondeur ETOILE
+main.cpp:1271 rangement ETOILE
+main.cpp:1332 rangement ETOILE
+main.cpp:1396 rangement ETOILE
+main.cpp:1580 rangement ETOILE
+main.cpp:1100 trait ETOILE
+main.cpp:1195 trait ETOILE
+main.cpp:1430 effacement ETOILE
+main.cpp:1434 effacement ETOILE
+main.cpp:952 ouverture SANS_ETOILE
+main.cpp:993 ouverture SANS_ETOILE
+main.cpp:1347 ouverture SANS_ETOILE
+main.cpp:1620 ouverture SANS_ETOILE
+main.cpp:996 effacement SANS_ETOILE
+main.cpp:997 cadrage SANS_ETOILE
+main.cpp:1043 cadrage SANS_ETOILE
+main.cpp:1190 cadrage SANS_ETOILE
+main.cpp:1304 cadrage SANS_ETOILE
+main.cpp:1317 cadrage SANS_ETOILE
+main.cpp:1319 cadrage SANS_ETOILE
+main.cpp:1400 cadrage SANS_ETOILE
+main.cpp:1585 cadrage SANS_ETOILE
+main.cpp:1268 grille SANS_ETOILE
+main.cpp:1354 grille SANS_ETOILE
+main.cpp:1369 grille SANS_ETOILE
+main.cpp:1484 grille SANS_ETOILE
+main.cpp:1349 theme SANS_ETOILE
+main.cpp:1365 theme SANS_ETOILE
+main.cpp:1495 theme SANS_ETOILE
+main.cpp:1501 theme SANS_ETOILE
+main.cpp:1638 theme SANS_ETOILE
+
+Le treizième :
+main.cpp:1043 cadrage
+
+Comment je l'ai trouvé :
+NkRefSerialize reçoit view à main.cpp:897. La recherche de view.ZoomAtPixel trouve main.cpp:1043 : le zoom et le centre de vue sont donc sauvegardés, mais le cadrage ne fait pas partie des douze genres annoncés.
+
+Ce que l'étoile change au branchement :
+Pour l'autosauvegarde, appeler Touch après chaque modification effective des données sérialisées, puis Saved après une écriture réussie. boardDirty ne fait qu'allumer l'étoile du titre : il n'appelle aucune sauvegarde. Il ne couvre pas le cadrage, le thème, la grille ni le déplacement par le crochet d'agent (main.cpp:1330). À l'ouverture d'un fichier, l'état devient propre; ne pas le traiter comme une modification utilisateur.

@@ -1,0 +1,165 @@
+commit : 987304dae
+Commande : git log -1 --format=%h
+Sortie :
+987304dae
+
+Les appels :
+Commande : grep -nE 'AddItem|MoveSelected|MirrorSelected|RemoveSelected|RaiseActive|Pack|BeginStroke|AppendStrokePoint|UndoStroke|ClearStrokes' Applications/NkRef/src/NkRef/NkRefBoard.h
+Sortie :
+65:			uint32 AddItem(const NkVec2f &worldPos, uint32 texW, uint32 texH, const NkString &sourcePath) {
+172:			void MoveSelected(const NkVec2f &worldDelta) {
+181:			void MirrorSelected(bool axisX) {
+195:			void RemoveSelected(NkVector<int32> &removed) {
+208:			int32 RaiseActive(bool up) {
+222:			// ── « Pack » : rangement compact (le rituel PureRef, Ctrl+P) ────
+228:			void Pack(float32 gap) {
+331:			void BeginStroke(nkentseu::uint8 r, nkentseu::uint8 g, nkentseu::uint8 b, float32 widthWorld,
+345:			void AppendStrokePoint(const NkVec2f &worldPoint, float32 minDist) {
+358:			void UndoStroke() {
+363:			void ClearStrokes() {
+
+Commande : grep -nE 'AddItem|MoveSelected|MirrorSelected|RemoveSelected|RaiseActive|Pack|BeginStroke|AppendStrokePoint|UndoStroke|ClearStrokes' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+192:			int32 packFrame = -1;  ///< NK_AGENT_PACK=n : Pack à la frame n
+624:		board.AddItem(world, w, h, NkString(path));
+666:		board.AddItem(world, clip.width, clip.height, NkString());
+693:		board.MoveSelected({dx / view.zoom, dy / view.zoom});
+698:		board.RemoveSelected(removed);
+731:		const int32 other = board.RaiseActive(up);
+1100:					board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+1195:						board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);
+1243:					board.MirrorSelected(true);
+1246:					board.MirrorSelected(false);
+1270:					// « Pack » : rangement compact (sélection ≥ 2, sinon tout).
+1271:					board.Pack(16.0f);
+1332:			board.Pack(16.0f);
+1395:				if (nkgui::Button(gui, "Pack (Ctrl+P)")) {
+1396:					board.Pack(16.0f);
+1430:					board.UndoStroke();
+1434:					board.ClearStrokes();
+1522:						{"Pack (rangement)", "Ctrl+P"},	   {"Crayon", "D"},
+1579:				if (nkgui::Button(gui, "Pack  (Ctrl+P)")) {
+1580:					board.Pack(16.0f);
+
+Commande : grep -nE 'it\.(scale|rotationDeg|opacity)|mirrorX|mirrorY' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+1117:								grabScale = it.scale;
+1130:								grabRotDeg = it.rotationDeg;
+1214:							it.scale = s;
+1229:							it.rotationDeg = rot;
+1441:					if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+1443:					if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+1445:					if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+1648:					if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+1650:					if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+1652:					if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+1731:			sp.SetRotation(math::NkAngle(it.rotationDeg)); // NkAngle : l'unite est dans le type
+1732:			sp.SetScale({it.scale * view.zoom, it.scale * view.zoom});
+1733:			sp.SetFlipX(it.mirrorX);
+1734:			sp.SetFlipY(it.mirrorY);
+1736:			sp.SetColor(NkColor2D{255, 255, 255, (uint8)(it.opacity * 255.0f + 0.5f)});
+
+Ce que le fichier garde :
+Commande : grep -n 'NkRefSerialize(' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+897:		nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+
+Commande : grep -nE 'PutF32\(out, view|PutU8\(out, darkTheme|PutU8\(out, showGrid|board\.items|board\.strokes|images\[i\]' Applications/NkRef/src/NkRef/NkRefFile.h
+Sortie :
+94:	/// Sérialise la planche complète. `images[i]` = octets source de
+95:	/// `board.items[i]` (MÊME index, la glue les tient alignés).
+105:		PutF32(out, view.center.x);
+106:		PutF32(out, view.center.y);
+107:		PutF32(out, view.zoom);
+108:		PutU8(out, darkTheme ? 1 : 0);
+112:		PutU8(out, showGrid ? 0 : 1);
+115:		PutU32(out, (uint32)board.items.Size());
+116:		for (usize i = 0; i < board.items.Size(); ++i) {
+117:			const NkRefItem &it = board.items[i];
+129:			PutU32(out, (uint32)images[i].size);
+130:			PutBytes(out, images[i].data, images[i].size);
+132:		PutU32(out, (uint32)board.strokes.Size());
+133:		for (usize s = 0; s < board.strokes.Size(); ++s) {
+134:			const NkRefStroke &st = board.strokes[s];
+
+Commande : grep -nE 'view\.(PanByPixels|ZoomAtPixel|Reset)|view[[:space:]]*=' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+975:		view = loadedView;
+997:		view.Reset();
+1043:					view.ZoomAtPixel(factor, {wx, wy}, vp);
+1190:						view.PanByPixels(dx, dy);
+1304:			view.Reset();
+1317:			view.PanByPixels(agent.panDx, agent.panDy);
+1319:			view.ZoomAtPixel(agent.zoomFactor, {agent.zoomPx, agent.zoomPy}, vp);
+1400:					view.Reset();
+1585:					view.Reset();
+
+Commande : grep -n 'darkTheme' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+501:	bool darkTheme = true;
+504:	ApplyGuiTheme(gui, darkTheme);
+897:		nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+942:		bool loadedDark = darkTheme;
+977:		if (loadedDark != darkTheme) {
+978:			darkTheme = loadedDark;
+979:			th = darkTheme ? MakeDarkColors() : MakeLightColors();
+980:			ApplyGuiTheme(gui, darkTheme);
+1349:			darkTheme = agent.themeDark; // même chemin que la case du panneau
+1350:			th = darkTheme ? MakeDarkColors() : MakeLightColors();
+1351:			ApplyGuiTheme(gui, darkTheme);
+1365:				if (nkgui::Checkbox(gui, "Theme sombre", darkTheme)) {
+1366:					th = darkTheme ? MakeDarkColors() : MakeLightColors();
+1367:					ApplyGuiTheme(gui, darkTheme);
+1494:					if (nkgui::Button(gui, darkTheme ? "[ Sombre - GitHub Dark Pro ]" : "Sombre - GitHub Dark Pro")) {
+1495:						darkTheme = true;
+1500:					if (nkgui::Button(gui, !darkTheme ? "[ Clair ]" : "Clair")) {
+1501:						darkTheme = false;
+1510:					nkgui::Text(gui, darkTheme ? "Fond #0D1117 - surfaces #161B22" : "Fond clair #F0F2F4");
+1511:					nkgui::Text(gui, darkTheme ? "Accent #58A6FF - actif #F79A28" : "Accent orange #E17A08");
+1638:					if (nkgui::Checkbox(gui, "Theme sombre", darkTheme)) {
+1639:						th = darkTheme ? MakeDarkColors() : MakeLightColors();
+1640:						ApplyGuiTheme(gui, darkTheme);
+
+Commande : grep -n 'showGrid' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+502:	bool showGrid = true; // grille (et axes) du canevas — persistée dans le .nkref
+897:		nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+943:		bool loadedGrid = showGrid;
+976:		showGrid = loadedGrid;
+1268:					showGrid = !showGrid; // grille (aussi dans panneau/Réglages)
+1354:			showGrid = agent.gridShow; // même état que la case / touche G
+1369:				nkgui::Checkbox(gui, "Afficher la grille (G)", showGrid);
+1484:					nkgui::Checkbox(gui, "Afficher la grille (G)", showGrid);
+
+L'étoile :
+Commande : grep -n 'boardDirty = true' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+627:		boardDirty = true;
+669:		boardDirty = true;
+706:			boardDirty = true;
+739:			boardDirty = true;
+1173:					boardDirty = true;
+1244:					boardDirty = true;
+1247:					boardDirty = true;
+1272:			boardDirty = true;
+1333:			boardDirty = true;
+1397:					boardDirty = true;
+1431:					boardDirty = true;
+1435:					boardDirty = true;
+1442:						boardDirty = true;
+1444:						boardDirty = true;
+1446:						boardDirty = true;
+1581:					boardDirty = true;
+1649:						boardDirty = true;
+1651:						boardDirty = true;
+1653:						boardDirty = true;
+
+Commande : grep -nE 'openBoardFrom|moveSelectionByPixels' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+692:	auto moveSelectionByPixels = [&](float32 dx, float32 dy) {
+937:	auto openBoardFrom = [&](const NkString &path) -> bool {
+993:			openBoardFrom(res.path);
+1198:						moveSelectionByPixels(dx, dy);
+1330:			moveSelectionByPixels(agent.moveDx, agent.moveDy);
+1347:			openBoardFrom(NkString(agent.openPath)); // même chemin que Ctrl+O
+1620:							openBoardFrom(recents[ri]);

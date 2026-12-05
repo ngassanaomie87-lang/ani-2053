@@ -1,0 +1,6 @@
+commit : 987304dae
+
+La commande :
+rg --json -U -o '\boverride\s*\{\s*\}' --glob '*.{h,hpp,hh,cpp,cc,cxx}' --glob '!Externals/**' --glob '!Build/**' . | ConvertFrom-Json | Where-Object { $_.type -eq 'match' } | ForEach-Object { $_.data.submatches.Count } | Measure-Object -Sum | Select-Object -ExpandProperty Sum
+
+Le nombre trouvé : 68

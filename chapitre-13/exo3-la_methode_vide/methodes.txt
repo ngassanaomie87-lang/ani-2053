@@ -1,0 +1,9 @@
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:19 NkNoopCameraBackend::SetHotPlugCallback JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKWindow/src/NKWindow/Platform/Noop/NkNoopGamepad.h:25 NkNoopGamepad::Poll JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKRHI/src/NKRHI/DirectX11/NkDirectX11CommandBuffer.h:97 NkDirectX11CommandBuffer::Barrier JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKRHI/src/NKRHI/DirectX11/NkDirectX11CommandBuffer.h:69 NkDirectX11CommandBuffer::UpdateBuffer SUSPECTE COMMENTEE
+Kernel/Runtime/NKRHI/src/NKRHI/DirectX11/NkDirectX11CommandBuffer.h:94 NkDirectX11CommandBuffer::BlitTexture SUSPECTE MUETTE
+
+La plus suspecte : NkDirectX11CommandBuffer::UpdateBuffer. NkICommandBuffer.h promet de copier les octets vers le buffer à l'offset demandé et de différer l'écriture jusqu'à Execute, notamment pour préserver les valeurs d'UBO entre les draw calls. Le corps DX11 est vide et son TODO nomme l'opération manquante, ID3D11DeviceContext::UpdateSubresource.
+
+Ce que j'ai lu pour trancher : NkNoopCameraBackend.h:1-20 et NKICameraBackend.h:26-27 pour le stub headless et son callback hot-plug; NkNoopGamepad.h:1-26 et NkGamepadSystem.h:172-182 pour le backend no-op et son Poll; NkDirectX11CommandBuffer.h:64-98 pour les trois corps DX11 et leurs commentaires; NkICommandBuffer.h:126-131 pour le contrat de UpdateBuffer, 216-230 pour les opérations de copie et BlitTexture, et 232-236 pour Barrier.

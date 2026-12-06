@@ -1,0 +1,6 @@
+L'identité est-elle exacte : non
+Ce que le test autorise : avec la tolérance stricte de 0,001 pixel, la vue par défaut et le viewport plein cadre se comportent comme une identité pour les quatre tailles testées.
+Ce que le test ne prouve pas : une identité exacte en flottant, le résultat pour d'autres tailles ou vues, ni le rendu réel de tous les backends.
+Is the identity exact : no
+What the test allows : with a strict tolerance of 0.001 pixel, the default view and full-frame viewport behave as an identity for the four tested sizes.
+What the test does not prove : exact floating-point identity, results for other sizes or views, or actual rendering on every backend.

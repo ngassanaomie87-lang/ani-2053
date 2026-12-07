@@ -1,0 +1,17 @@
+commit : 987304dae
+À l'auteur de NKThreading
+
+Le symptôme :
+Au commit 987304dae, avec un seul ouvrier, soumettre la tâche basse avant la haute produit « basse puis haute », au lieu de « haute puis basse ». En soumettant la haute d'abord, le témoin obtient « haute puis basse ». Les deux observations figurent dans resultats.txt.
+
+Le témoin :
+temoin.cpp place d'abord l'ouvrier sur un sémaphore initialisé à zéro, empile ensuite une tâche de priorité -2 et une de priorité +2, libère le sémaphore, puis appelle Join(). Il répète l'essai avec l'ordre de soumission inverse. Le fichier fait 39 lignes et se construit avec les cinq bibliothèques demandées.
+
+Ce que j'ai éliminé :
+Le pool n'a qu'un ouvrier : les deux tâches mesurées ne peuvent donc pas s'exécuter simultanément. Elles sont soumises avant la libération du sémaphore, et Join() termine avant la lecture de leur ordre. Le résultat ne dépend pas d'une comparaison de temps entre plusieurs workers.
+
+Ce que je soupçonne :
+La priorité n'est pas appliquée dans cette version : le corps de EnqueuePriority transmet la tâche à Enqueue puis ignore priority, ce qui correspond à la note de l'en-tête disant que c'est un stub. L'en-tête annonce également que les tâches hautes sont traitées avant les basses ; ces indications mériteraient d'être harmonisées pour distinguer la promesse d'API de la fonctionnalité actuellement disponible.
+
+Ce que je n'ai pas vérifié :
+Je n'ai testé ni d'autres nombres d'ouvriers, ni d'autres plateformes ou configurations de compilation, ni les priorités -1, 0 et +1. Ces deux essais ne mesurent pas non plus la garantie d'équité ou le comportement sous charge prolongée.

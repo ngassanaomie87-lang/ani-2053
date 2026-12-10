@@ -1,0 +1,4 @@
+commit : 987304dae
+Ce que le banc vérifie déjà : des cas ciblés couvrent la position initiale, les prises obligatoires et maximales, la prise en arrière, le déplacement du pion, la dame volante, la promotion et la défaite par blocage. Il joue aussi une partie avec l'IA jusqu'à 400 tours au plus, sans refus et avec au moins 20 tours, et vérifie la mise en page.
+Ce que mon test ajoute : sans IA ni interface, il suit le premier coup légal jusqu'à la fin en 94 coups, vérifie l'absence de coups pour le camp au trait et le gagnant, puis confirme que rejouer produit le même résultat et le même nombre de coups.
+Ce qu'il ne protège pas : il ne couvre qu'une partie déterministe depuis la position initiale ; les autres branches de jeu restent non vérifiées. Il ne valide ni le rendu de la fenêtre ni le chemin d'entrée réel souris/clavier.

@@ -1,0 +1,9 @@
+commit : 987304dae
+Minutes : 4
+Le fichier de projet : GemCrush.jenga configure un projet C++17 qui compile les sources de src et déclare des filtres pour plusieurs plateformes. Il indique l'absence d'assets externes.
+Le main : main.cpp orchestre la fenêtre, le rendu, l'audio, les écrans et la boucle de jeu ; il relie les entrées souris/tactile au plateau et aux actions du HUD.
+Les en-têtes : les interfaces séparent gemmes, plateau, détection des alignements et niveaux des composants d'interface. La frontière n'est pas entièrement pure : NkGemBoard.h dépend aussi des événements et de NkGuiDrawList.
+Les tests : aucun dossier de tests séparé n'apparaît dans Gemcrush. main.cpp contient --selftest avec huit cas ; la CI l'exécute après compilation sur macOS et Linux, tandis que le workflow iOS compile sans lancer ce banc.
+Le rapport règles/glue : 2469 / 3763
+Ce que je sais : les sources hors Ui totalisent 2469 lignes et main.cpp avec Ui 3763 lignes. Le jeu a un banc autonome de huit cas et cible plusieurs plateformes.
+Ce que j'ignore encore : je n'ai pas lu les corps des autres fichiers .cpp. Je ne sais donc pas comment sont implémentés en détail la résolution des matchs, la génération et la sauvegarde des niveaux, le dessin ni la synthèse audio ; le banc et la CI ne prouvent pas le rendu et le fonctionnement réel sur chaque appareil.

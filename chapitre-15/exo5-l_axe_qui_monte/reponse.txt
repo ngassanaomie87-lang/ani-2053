@@ -1,0 +1,4 @@
+commit : 987304dae
+La conversion : le chargeur transforme (x, y, z) en (x, z, -y), comme le montrent les sommets du triangle Z_UP.
+Le symptome : sans cette conversion, un modele dont la hauteur est sur Z apparait couche sur le flanc dans un moteur ou Y est l'axe vertical.
+Sans lire le fichier : sur une capture, le modele est couche par rapport au sol et a l'axe vertical de la scene ; sa hauteur apparait dans la direction horizontale.

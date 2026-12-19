@@ -1,0 +1,11 @@
+commit : 987304dae
+La commande : git grep -n 'boardDirty = true' -- Applications/NkRef
+Les sites : 19
+
+Avec Avant : 627, 669, 706, 739, 1173 (DragItems, ScaleCorner et Rotate), 1244, 1247, 1272, 1333, 1397, 1442, 1444, 1446, 1581, 1649, 1651, 1653. Appeler Avant avant AddItem (624, 666), RemoveSelected (698), RaiseActive (731), MirrorSelected (1243, 1246), Pack (1271, 1332, 1396, 1580) et avant d'appliquer les nouvelles valeurs des controles d'image. Pour les sliders et cases a cocher, utiliser une valeur temporaire : les widgets modifient actuellement le modele avant le boardDirty.
+Sans Avant : 1173 en mode Draw, 1431 et 1435. Ces actions modifient board.strokes, que l'instantane actuel ne copie pas ; il faut etendre l'instantane aux traits ou leur donner un historique separe avant de pouvoir les annuler correctement.
+Avec un numero de geste : 1100, 1195, 693/1198, 1214-1215, 1229, 1441 et 1648. Un meme numero doit couvrir le debut et toutes les mises a jour d'un glisser ou d'un curseur ; appeler Avant avant la premiere mutation et FinDuGeste au relachement (1173), pas Avant au relachement.
+
+Ce que l'instantane ne couvre pas : board.strokes ; les octets source et textures GPU, gardes a part dans sources et textures et indexes sur items ; le compteur prive mNextId ; la vue, le theme et la grille. Le fichier serialise aussi les octets d'image, les traits, le centre et le zoom de la vue, le theme et la grille.
+Modification enregistree sans boardDirty : l'agent deplace la selection a main.cpp:1330 sans marquer la planche, alors que la position est serialisee dans NkRefFile.h:118-119. Le pan/zoom (main.cpp:1043, 1190) et showGrid (main.cpp:1268) sont aussi serialises (NkRefFile.h:105-112) sans boardDirty.
+Mon verdict : LISTES_DIFFERENTES — des changements de traits sont marques comme sales mais hors des instantanes, tandis que des positions et preferences persistees peuvent changer sans boardDirty.

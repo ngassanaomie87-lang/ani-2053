@@ -1,0 +1,47 @@
+commit : 987304dae
+
+NkGraphDocument.h dit que le plan aplati est le livrable reel : les instances et les frontieres ont disparu, et chaque entree pointe directement vers l'etape qui produit sa valeur (NkGraphDocument.h, lignes 23-26). NkEvalPlan contient les etapes et un detail d'erreur (ligne 62). NkNodeGraph.h decrit les trois couches : modele pur en couche 1, canevas en couche 2, semantique et backends d'execution chez chaque consommateur en couche 3 ; le VFX est cite comme evaluant le plan aplati par frame (lignes 12-19).
+
+La commande des inclusions :
+git grep -n -E '#[[:space:]]*include.*NkGraphDocument\.h'
+
+Resultats complets :
+Applications/NKEditMeshHarness/src/main.cpp:39:#include "NKGraph/NkGraphDocument.h"
+Applications/NkMatGraphCheck/src/main.cpp:206:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphGroup.h:36:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/tests/mesure_directive_inconnue.cpp:3:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:6:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/tests/mesure_malformee.cpp:3:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKRenderer/src/NKRenderer/Materials/Graph/NkMatGraphTypes.h:42:#include "NKGraph/NkGraphDocument.h"
+
+Hors du dossier : 3
+Dont du code : 3
+Ceux qui l'emploient : 2
+
+Fichiers hors du dossier :
+- Applications/NKEditMeshHarness/src/main.cpp: code du banc de non-regression NKEditMesh. Il declare NkGraphDocument et NkEvalPlan, et appelle BuildPlan 9 fois (lignes 2156, 2207, 2238, 2250, 2260, 2282, 2330-2331, 2395). Il emploie le plan pour verifier l'aplatissement, mais c'est un banc, pas un consommateur.
+- Applications/NkMatGraphCheck/src/main.cpp: code du banc console de graphes de materiaux, confirme par son en-tete. Il emploie NkGraphDocument et NkEvalPlan, et appelle BuildPlan 3 fois (lignes 6368, 6417, 6719). C'est aussi un banc, pas un consommateur.
+- Kernel/Runtime/NKRenderer/src/NKRenderer/Materials/Graph/NkMatGraphTypes.h: en-tete de code NKRenderer, couche metier des materiaux. Son en-tete precise qu'il est sans cible de build et qu'un banc peut l'exercer sans lier NKRenderer. Il n'emploie ni NkEvalPlan ni BuildPlan ; il prend les identifiants structurels NK_NODE_GROUP_IN, NK_NODE_GROUP_OUT et NK_NODE_INSTANCE pour deduire l'interface d'un groupe (lignes 1825-1828).
+
+Les quatre inclusions sous Kernel/Runtime/NKGraph sont dans le dossier exclu du compte externe : NkGraphGroup.h est du code du coeur ; mesure_directive_inconnue.cpp, mesure_groupes.cpp et mesure_malformee.cpp sont des bancs de mesure.
+
+Toutes les mentions de BuildPlan ont ete classees par cette recherche :
+git grep -n "BuildPlan"
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h:26 commentaire ; ligne 122 declaration, pas definition.
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380 definition avec corps entre accolades.
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphGroup.inl:103 commentaire.
+- Kernel/Runtime/NKGraph/CATALOGUE_NOEUDS.md:191 documentation.
+- Kernel/Runtime/NKGraph/ROADMAP.md:215 documentation.
+- Kernel/Runtime/NKGraph/SPECIFICATION_VISUELLE.md:1189 et 2361 documentation.
+- Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:114, 143, 160 et 176 appels de banc ; 115, 144, 161 et 177 textes affiches par le banc.
+- Kernel/Runtime/NKGraph/tests/mesure_groupes.sortie.txt:27, 36, 41 et 45 sortie du banc, pas des appels.
+- Applications/NKEditMeshHarness/src/main.cpp:2156, 2207, 2238, 2250, 2260, 2282, 2330 et 2331, 2395 appels dans un banc.
+- Applications/NkMatGraphCheck/src/main.cpp:6368, 6417 et 6719 appels dans un banc ; 6394 et 6717 commentaires.
+
+La commande de la definition :
+git grep -n "NkGraphDocument::BuildPlan"
+Resultat : Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380.
+La definition : Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380
+Appels hors des bancs : 0
+
+Mon verdict : SANS_CONSOMMATEUR — les 16 appels trouves sont tous dans des bancs de test ou de mesure ; aucun consommateur de production n'emploie le plan d'evaluation.

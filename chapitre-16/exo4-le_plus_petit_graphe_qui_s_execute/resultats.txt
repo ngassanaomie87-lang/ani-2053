@@ -1,0 +1,10 @@
+Connect apres -> avant : ok
+Connect resultat -> texte : type-incompatible
+BuildPlan : ok
+Etapes : 3
+par le graphe : 0
+addition seule : 5
+Connect resultat -> texte apres correction : ok
+BuildPlan apres correction : ok
+Etapes apres correction : 3
+apres correction : 5

@@ -1,0 +1,5 @@
+commit : 987304dae
+Ou cela s'arrete : VALIDATION
+La ligne : Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:577-579. Pour des prises Data, Connect refuse la liaison si le graphe n'a pas la conversion reel vers texte autorisee. Le programme corrige cela avec AllowConversion(reel, texte), sans modifier le depot.
+Le temoin : x=0, y=5, z=5. Le 0 montre que l'entree texte n'a pas recu de valeur apres le refus du lien ; le 5 du noeud seul prouve que les defauts et l'addition fonctionnent ; le 5 apres correction prouve que le resultat rejoint l'affichage quand la conversion est autorisee.
+Ce que le projet devra faire : Le consommateur devra declarer et implementer la conversion reel vers texte dans sa semantique metier, et signaler les erreurs de liaison au lieu de les ignorer. Le coeur fournit un plan ordonne, mais c'est le consommateur qui execute les noeuds.

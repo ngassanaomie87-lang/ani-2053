@@ -1,0 +1,11 @@
+Controleur de remise — verification d'un dossier
+1. Double-cliquez sur le controleur prepare par votre equipe.
+2. Ouvrez le dossier que vous voulez remettre.
+3. Comptez les elements qu'il contient.
+4. Pour chaque element, notez son nom et son nombre de lignes.
+5. Pour une image ou un element vide, notez 0 ligne.
+6. Saisissez le nombre d'elements, puis les informations notees.
+7. Saisissez le nombre d'elements indispensables, puis leurs noms exacts.
+8. Lisez si le programme peut s'ouvrir et si les elements indispensables sont la.
+9. Retirez les elements de travail indiques et refaites le controle.
+10. Pour la suite, contactez la personne qui vous a remis le dossier.
